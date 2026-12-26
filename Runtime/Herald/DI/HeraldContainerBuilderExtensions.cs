@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine.Scripting;
 using VContainer;
 using VContainer.Unity;
 
@@ -48,7 +47,7 @@ namespace PocketKit.Herald.DI
         private readonly HeraldQueue _queue;
 
         // VContainer calls it through reflection only; without this, high managed stripping removes it.
-        [Preserve]
+        [UnityEngine.Scripting.Preserve]
         public HeraldEntryPoint(HeraldQueue queue)
         {
             _queue = queue;
