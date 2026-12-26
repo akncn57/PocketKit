@@ -114,8 +114,8 @@ int hearts = _config.GetInt("hearts", fallback: 3, min: 1, max: 10);
 
 ## Status
 
-Version 0.1: used in a game in development. [iOS & Android](Documentation~/mobile.md) says what has been tried on a device
-and what has not.
+Version 0.1, in active development. Ideas and bug reports are welcome in
+[Issues](https://github.com/akncn57/PocketKit/issues).
 
 ## License
 

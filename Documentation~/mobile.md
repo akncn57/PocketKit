@@ -4,12 +4,6 @@
 
 PocketKit is made for iOS and Android games. It has no native plugins and no code of its own per platform.
 
-## What has been tried
-
-- **Android:** EventBus, Simulation, Json and Popup ran on a device inside a game (IL2CPP, ARM64).
-- **iOS, and the other modules on a device:** not tried yet. Nothing in the code is known to stand in the way. If you find
-  something, please open an issue.
-
 ## Good to know
 
 - **Code stripping:** classes the kit registers in VContainer keep their constructors under high managed stripping. Your
@@ -20,3 +14,5 @@ PocketKit is made for iOS and Android games. It has no native plugins and no cod
 - **Pause:** gameplay stops through `GameClock`, not `Time.timeScale`, so menus keep moving.
 - **Firebase:** each platform needs its own config file (`google-services.json`, `GoogleService-Info.plist`). Never commit
   them to a public repository.
+
+Found a problem on a device? Please [open an issue](https://github.com/akncn57/PocketKit/issues).
