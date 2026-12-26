@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # Popup
 
 A stack of popups with animations, a dark blocker that covers the notch strips too, and the Android back button.
@@ -68,5 +70,3 @@ if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame &
 - It closes the popup only if the player could close it anyway, like a tap on the dark overlay; override `OnBackPressed`
   for a popup with its own way out.
 - It returns true while any popup is open, even one that refuses to close, so the game behind does not act on the press.
-
-[All modules](index.md)

@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # EventBus
 
 Systems tell each other what happened without knowing each other: the score reacts to `UnitDiedEvent`, the unit never hears of the score.
@@ -32,5 +34,3 @@ _subscription.Dispose(); // unsubscribe
 ```csharp
 builder.RegisterEventBus();   // IEventBus; throwing handlers are logged with Debug.LogException
 ```
-
-[All modules](index.md)

@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # Audio
 
 Sounds tuned in assets and played on a fixed number of voices, with crossfading music.
@@ -35,5 +37,3 @@ _sounds.SetVolume(SoundChannel.Effects, 0.5f);
 
 When the audio device changes, Unity may stop every source. `UnitySoundOutput` listens for it and starts the music and the
 loops again, from their beginning. One-shots are not repeated.
-
-[All modules](index.md)

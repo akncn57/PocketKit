@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # Localization
 
 Texts by key, plural rules per language and an editor window that finds what is missing before a player does.
@@ -35,5 +37,3 @@ _localization.SetLanguage("tr");                                // raises Change
 - **Window:** finds missing, broken, stale and too long texts and letters the font lacks; renames keys in assets, prefabs
   and scenes; imports and exports CSV. Nothing is written until Save.
 - The serialized field `_localizationKey` must keep its name: the window finds the assets that use a key by it.
-
-[All modules](index.md)

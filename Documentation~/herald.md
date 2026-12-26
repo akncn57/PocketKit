@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # Herald
 
 A mobile game's menu wants to open five things at once: the daily reward, an offer, "rate us". Herald opens them one at a time, in one order, within limits set in one asset.
@@ -58,5 +60,3 @@ builder.RegisterHerald(lineup);                              // begins a visit w
   register your own `IHeraldMemory` to use the game's save system. `IHeraldClock` is optional too.
 - Without VContainer, build `new HeraldQueue(lineup, acts, stage, memory, clock)` yourself, call
   `BeginVisit()` when the player arrives and `Dispose()` when the menu goes.
-
-[All modules](index.md)

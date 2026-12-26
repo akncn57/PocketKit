@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # Simulation
 
 Gameplay that gives the same result on every phone, whatever its frame rate: replays, solvers and tests run the same code as the game.
@@ -50,5 +52,3 @@ builder.RegisterSimulationSystem<ScoringSystem>();
 
 This also registers `SimulationTicker`, which steps the runner every frame on unscaled time. Without VContainer, call
 `runner.Step(Time.unscaledDeltaTime)` yourself.
-
-[All modules](index.md)

@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # RecyclingList
 
 A list of hundreds of rows for the cost of the rows on screen.
@@ -58,5 +60,3 @@ public sealed class ScoreList : MonoBehaviour, IRecyclingListSource
 - **Scrolling:** `ScrollTo(index, ListAlign)`, `ScrollToStart`, `ScrollToEnd` jump at once. For a smooth scroll
   tween `Offset` (0 to `MaxOffset`); the scrollbar and the cells follow.
 - `RecyclingListLayout` is the arithmetic on its own (line positions, visible range) and runs without a scene.
-
-[All modules](index.md)

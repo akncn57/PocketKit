@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # Analytics
 
 The game says what happened; which backend hears it is decided in one line.
@@ -33,5 +35,3 @@ _analytics.ResetUser();                                          // the player a
 so PocketKit compiles without the SDK. Install the SDK and its config files in the project, then add the define. Firebase
 may be started only once per app, so neither adapter starts it: the game hands in an `Action<Action<bool>>` that answers
 on the main thread whether Firebase runs on this device.
-
-[All modules](index.md)

@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # Json
 
 A small strict reader and writer for level files and saves, where a typo in a file should be an error with a line number and not a silent default.
@@ -32,5 +34,3 @@ string json = tunnel.ToJson(indented: true);
   of plain values on one line (`"pos": [0, 8]`); whole numbers are written without a fraction (`1`, not `1.0`).
 - **Accessors** of the wrong kind throw `InvalidOperationException`; a missing key throws `KeyNotFoundException`.
 - Parsing allocates: use it when loading, not per frame. Map the tree to your own types in your own assembly.
-
-[All modules](index.md)

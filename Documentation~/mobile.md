@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # Mobile notes
 
 PocketKit is made for iOS and Android games. It has no native plugins and no code of its own per platform.

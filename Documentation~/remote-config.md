@@ -1,3 +1,5 @@
+[PocketKit](../README.md) · [Getting started](getting-started.md) · [Guide](index.md) · [Architecture](architecture.md) · [iOS & Android](mobile.md)
+
 # RemoteConfig
 
 Tune a live game from a console, without the console ever being able to break it.
@@ -34,5 +36,3 @@ int hearts = _config.GetInt("hearts", fallback: 3, min: 1, max: 10);
 so PocketKit compiles without the SDK. Install the SDK and its config files in the project, then add the define. Firebase
 may be started only once per app, so neither adapter starts it: the game hands in an `Action<Action<bool>>` that answers
 on the main thread whether Firebase runs on this device.
-
-[All modules](index.md)
