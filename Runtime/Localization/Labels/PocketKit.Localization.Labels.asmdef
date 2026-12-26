@@ -1,0 +1,17 @@
+{
+    "name": "PocketKit.Localization.Labels",
+    "rootNamespace": "PocketKit.Localization.Labels",
+    "references": [
+        "PocketKit.Localization",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

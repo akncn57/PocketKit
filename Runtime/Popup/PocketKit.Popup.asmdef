@@ -1,0 +1,26 @@
+{
+    "name": "PocketKit.Popup",
+    "rootNamespace": "PocketKit.Popup",
+    "references": [
+        "UnityEngine.UI",
+        "LitMotion",
+        "LitMotion.Extensions"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_LITMOTION"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.annulusgames.lit-motion",
+            "expression": "",
+            "define": "POCKETKIT_LITMOTION"
+        }
+    ],
+    "noEngineReferences": false
+}

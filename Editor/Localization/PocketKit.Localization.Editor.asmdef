@@ -1,0 +1,19 @@
+{
+    "name": "PocketKit.Localization.Editor",
+    "rootNamespace": "PocketKit.Localization.Editor",
+    "references": [
+        "PocketKit.Localization",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

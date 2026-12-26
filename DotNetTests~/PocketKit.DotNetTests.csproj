@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the tests of the modules that do not need Unity: dotnet test DotNetTests~ -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Runtime/EventBus/**/*.cs;../Runtime/Simulation/**/*.cs;../Runtime/Json/**/*.cs" />
+    <Compile Include="../Tests/EventBus/**/*.cs;../Tests/Simulation/**/*.cs;../Tests/Json/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="NUnit" Version="3.13.3" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.5.0" />
+  </ItemGroup>
+</Project>

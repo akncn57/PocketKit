@@ -1,0 +1,19 @@
+# PocketKit guide
+
+Start with [Getting started](getting-started.md), then read only the modules you use.
+
+| Module | Answers |
+|---|---|
+| [EventBus](event-bus.md) | How do systems react to each other without references? |
+| [Simulation](simulation.md) | How does gameplay give the same result at 30 and 120 FPS? |
+| [Json](json.md) | How do I load level files and get a clear error when one is wrong? |
+| [Popup](popup.md) | How do popups stack, animate, block the background and handle back? |
+| [RecyclingList](recycling-list.md) | How do I show hundreds of rows on a cheap phone? |
+| [Herald](herald.md) | Who decides which screen opens by itself in the menu, and when? |
+| [Localization](localization.md) | How do texts follow the player's language? |
+| [Audio](audio.md) | How do I play many sounds without a mess? |
+| [Analytics](analytics.md) | How do I log events without tying the game to a backend? |
+| [RemoteConfig](remote-config.md) | How do I change values without an update? |
+
+[Architecture](architecture.md) explains how the package is put together, and [Mobile notes](mobile.md) what to know about
+iOS and Android.

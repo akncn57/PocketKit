@@ -1,0 +1,31 @@
+{
+    "name": "PocketKit.Popup.DI",
+    "rootNamespace": "PocketKit.Popup.DI",
+    "references": [
+        "PocketKit.Popup",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_VCONTAINER",
+        "POCKETKIT_LITMOTION"
+    ],
+    "versionDefines": [
+        {
+            "name": "jp.hadashikick.vcontainer",
+            "expression": "",
+            "define": "POCKETKIT_VCONTAINER"
+        },
+        {
+            "name": "com.annulusgames.lit-motion",
+            "expression": "",
+            "define": "POCKETKIT_LITMOTION"
+        }
+    ],
+    "noEngineReferences": false
+}

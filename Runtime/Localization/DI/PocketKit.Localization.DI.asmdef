@@ -1,0 +1,26 @@
+{
+    "name": "PocketKit.Localization.DI",
+    "rootNamespace": "PocketKit.Localization.DI",
+    "references": [
+        "PocketKit.Localization",
+        "PocketKit.Localization.Labels",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_VCONTAINER"
+    ],
+    "versionDefines": [
+        {
+            "name": "jp.hadashikick.vcontainer",
+            "expression": "",
+            "define": "POCKETKIT_VCONTAINER"
+        }
+    ],
+    "noEngineReferences": false
+}

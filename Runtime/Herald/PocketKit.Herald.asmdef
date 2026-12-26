@@ -1,0 +1,24 @@
+{
+    "name": "PocketKit.Herald",
+    "rootNamespace": "PocketKit.Herald",
+    "references": [
+        "UniTask"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_UNITASK"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.cysharp.unitask",
+            "expression": "",
+            "define": "POCKETKIT_UNITASK"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,25 @@
+{
+    "name": "PocketKit.RemoteConfig.DI",
+    "rootNamespace": "PocketKit.RemoteConfig.DI",
+    "references": [
+        "PocketKit.RemoteConfig",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_VCONTAINER"
+    ],
+    "versionDefines": [
+        {
+            "name": "jp.hadashikick.vcontainer",
+            "expression": "",
+            "define": "POCKETKIT_VCONTAINER"
+        }
+    ],
+    "noEngineReferences": false
+}

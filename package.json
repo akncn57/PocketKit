@@ -1,0 +1,20 @@
+{
+  "name": "com.akncn57.pocketkit",
+  "version": "0.1.0",
+  "displayName": "PocketKit",
+  "description": "Building blocks for mobile games: popups, recycling lists, a deterministic game loop, localization, audio, analytics, remote config, events and JSON. Small modules that work on their own or together.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "documentationUrl": "https://github.com/akncn57/PocketKit/blob/main/Documentation~/index.md",
+  "changelogUrl": "https://github.com/akncn57/PocketKit/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/akncn57/PocketKit/blob/main/LICENSE.md",
+  "keywords": ["mobile", "ios", "android", "popup", "localization", "audio", "event bus", "recycling list"],
+  "author": { "name": "Akın Can Hançer", "url": "https://github.com/akncn57" },
+  "dependencies": {
+    "com.unity.ugui": "2.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0"
+  }
+}

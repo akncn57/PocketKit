@@ -1,0 +1,68 @@
+{
+    "name": "PocketKit.Tests",
+    "rootNamespace": "PocketKit.Tests",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "PocketKit.Events",
+        "PocketKit.Simulation",
+        "PocketKit.Json",
+        "PocketKit.DI",
+        "VContainer",
+        "PocketKit.Herald",
+        "PocketKit.Herald.DI",
+        "UniTask",
+        "PocketKit.Popup",
+        "PocketKit.RecyclingList",
+        "UnityEngine.UI",
+        "PocketKit.Localization",
+        "PocketKit.Localization.Labels",
+        "PocketKit.Localization.DI",
+        "PocketKit.Localization.Editor",
+        "PocketKit.Audio",
+        "PocketKit.Analytics",
+        "PocketKit.Analytics.DI",
+        "PocketKit.RemoteConfig",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "POCKETKIT_TEST_FRAMEWORK",
+        "POCKETKIT_VCONTAINER",
+        "POCKETKIT_UNITASK",
+        "POCKETKIT_LITMOTION"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.test-framework",
+            "expression": "",
+            "define": "POCKETKIT_TEST_FRAMEWORK"
+        },
+        {
+            "name": "jp.hadashikick.vcontainer",
+            "expression": "",
+            "define": "POCKETKIT_VCONTAINER"
+        },
+        {
+            "name": "com.cysharp.unitask",
+            "expression": "",
+            "define": "POCKETKIT_UNITASK"
+        },
+        {
+            "name": "com.annulusgames.lit-motion",
+            "expression": "",
+            "define": "POCKETKIT_LITMOTION"
+        }
+    ],
+    "noEngineReferences": false
+}

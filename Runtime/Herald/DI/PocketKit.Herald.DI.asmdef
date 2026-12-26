@@ -1,0 +1,32 @@
+{
+    "name": "PocketKit.Herald.DI",
+    "rootNamespace": "PocketKit.Herald.DI",
+    "references": [
+        "PocketKit.Herald",
+        "UniTask",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_VCONTAINER",
+        "POCKETKIT_UNITASK"
+    ],
+    "versionDefines": [
+        {
+            "name": "jp.hadashikick.vcontainer",
+            "expression": "",
+            "define": "POCKETKIT_VCONTAINER"
+        },
+        {
+            "name": "com.cysharp.unitask",
+            "expression": "",
+            "define": "POCKETKIT_UNITASK"
+        }
+    ],
+    "noEngineReferences": false
+}
