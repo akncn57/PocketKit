@@ -1,0 +1,207 @@
+// Temporary: records the demo for the README. Not part of the package.
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using PocketKit.RecyclingList;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+public static class DemoRecorderMenu
+{
+    // Unity.exe -batchmode (no -nographics, no -quit) -projectPath X -executeMethod DemoRecorderMenu.Record
+    public static void Record()
+    {
+        EditorSceneManager.OpenScene("Assets/Demo/Demo.unity");
+        SessionState.SetBool("record", true);
+        EditorApplication.EnterPlaymode();
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Begin()
+    {
+        if (!SessionState.GetBool("record", false))
+            return;
+
+        SessionState.SetBool("record", false);
+        new GameObject("Recorder").AddComponent<DemoRecorder>();
+    }
+}
+
+public sealed class DemoRecorder : MonoBehaviour
+{
+    private const int Width = 720, Height = 1280, Fps = 30;
+    private readonly List<byte[]> _frames = new List<byte[]>();
+    private readonly List<float> _times = new List<float>();
+    private RenderTexture _target;
+    private Texture2D _read;
+    private Camera _camera;
+    private Image _finger;
+    private float _next;
+    private bool _recording;
+
+    private IEnumerator Start()
+    {
+        Application.runInBackground = true;
+        _camera = Camera.main;
+        _target = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
+        _read = new Texture2D(Width, Height, TextureFormat.RGB24, false);
+        _camera.targetTexture = _target;
+        MakeFinger();
+        for (var i = 0; i < 30; i++) yield return null;
+        Tap("Language en");
+        yield return Wait(0.8f);
+
+        var list = FindFirstObjectByType<RecyclingListView>();
+
+        Clip();
+        yield return Wait(0.6f);
+        yield return Scroll(list, 0f, 9000f, 2.6f);
+        yield return Wait(0.3f);
+        yield return Scroll(list, 9000f, list.MaxOffset, 2.2f);
+        yield return Wait(0.6f);
+        yield return Scroll(list, list.MaxOffset, 0f, 1.6f);
+        yield return Wait(0.4f);
+        Save("list");
+
+        Clip();
+        yield return Wait(0.5f);
+        yield return Press("Reward");
+        yield return Wait(1.3f);
+        yield return Press("Reward Popup(Clone)/Button");
+        yield return Wait(1.7f);
+        yield return Press("Great Popup(Clone)/Button");
+        yield return Wait(1.1f);
+        yield return Press("Reward Popup(Clone)/Button");
+        yield return Wait(0.8f);
+        Save("popup");
+
+        Clip();
+        yield return Wait(0.5f);
+        foreach (var code in new[] { "tr", "de", "es", "en" })
+        {
+            yield return Press("Language " + code);
+            yield return Wait(1.1f);
+        }
+        Save("language");
+        EditorApplication.Exit(0);
+    }
+
+    private static object Wait(float seconds) => new WaitForSecondsRealtime(seconds);
+
+    private static IEnumerator Scroll(RecyclingListView list, float from, float to, float seconds)
+    {
+        for (var t = 0f; t < 1f; t += Time.unscaledDeltaTime / seconds)
+        {
+            list.Offset = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+        list.Offset = to;
+    }
+
+    private static Button Find(string path)
+    {
+        foreach (var button in FindObjectsByType<Button>(FindObjectsSortMode.None))
+        {
+            var own = button.name;
+            if (own == path || (button.transform.parent != null && button.transform.parent.name + "/" + own == path))
+                return button;
+        }
+        Debug.LogError("DemoRecorder: no button " + path);
+        return null;
+    }
+
+    private static void Tap(string path)
+    {
+        var button = Find(path);
+        if (button != null) button.onClick.Invoke();
+    }
+
+    private IEnumerator Press(string path)
+    {
+        var button = Find(path);
+        if (button == null) yield break;
+        var corners = new Vector3[4];
+        ((RectTransform)button.transform).GetWorldCorners(corners);
+        _finger.transform.position = (corners[0] + corners[2]) / 2f;
+        for (var t = 0f; t < 1f; t += Time.unscaledDeltaTime / 0.22f)
+        {
+            _finger.color = new Color(1f, 1f, 1f, 0.75f * t);
+            _finger.transform.localScale = Vector3.one * Mathf.Lerp(1.6f, 1f, t);
+            yield return null;
+        }
+        button.onClick.Invoke();
+        for (var t = 0f; t < 1f; t += Time.unscaledDeltaTime / 0.25f)
+        {
+            _finger.color = new Color(1f, 1f, 1f, 0.75f * (1f - t));
+            yield return null;
+        }
+        _finger.color = Color.clear;
+    }
+
+    private void MakeFinger()
+    {
+        var canvas = new GameObject("Finger", typeof(Canvas), typeof(CanvasScaler)).GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceCamera;
+        canvas.worldCamera = _camera;
+        canvas.planeDistance = 10f;
+        canvas.sortingOrder = 1000;
+        var scaler = canvas.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1080f, 1920f);
+        const int size = 128;
+        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        for (var y = 0; y < size; y++)
+            for (var x = 0; x < size; x++)
+            {
+                var d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(size / 2f, size / 2f));
+                texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(size / 2f - 1f - d) * (d > 52f ? 1f : 0.45f)));
+            }
+        texture.Apply();
+        _finger = new GameObject("Dot", typeof(Image)).GetComponent<Image>();
+        _finger.transform.SetParent(canvas.transform, false);
+        _finger.rectTransform.sizeDelta = new Vector2(120f, 120f);
+        _finger.sprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
+        _finger.raycastTarget = false;
+        _finger.color = Color.clear;
+    }
+
+    private void Clip()
+    {
+        _frames.Clear();
+        _times.Clear();
+        _next = 0f;
+        _recording = true;
+    }
+
+    // Real time, not captureFramerate: the popups run on unscaled time.
+    private void LateUpdate()
+    {
+        if (!_recording || Time.realtimeSinceStartup < _next) return;
+        _next = Time.realtimeSinceStartup + 1f / Fps - 0.004f;
+        Canvas.ForceUpdateCanvases();
+        _camera.Render();
+        RenderTexture.active = _target;
+        _read.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
+        RenderTexture.active = null;
+        _times.Add(Time.realtimeSinceStartup);
+        _frames.Add(_read.EncodeToJPG(93));
+    }
+
+    private void Save(string clip)
+    {
+        _recording = false;
+        var folder = Path.Combine(Directory.GetCurrentDirectory(), "Capture", clip);
+        Directory.CreateDirectory(folder);
+        var times = new List<string>();
+        for (var i = 0; i < _frames.Count; i++)
+        {
+            File.WriteAllBytes(Path.Combine(folder, i.ToString("0000") + ".jpg"), _frames[i]);
+            times.Add((_times[i] - _times[0]).ToString("0.0000", CultureInfo.InvariantCulture));
+        }
+        File.WriteAllLines(Path.Combine(folder, "times.txt"), times);
+        Debug.Log($"DemoRecorder: {clip} {_frames.Count} frames");
+    }
+}

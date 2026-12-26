@@ -47,6 +47,19 @@ namespace PocketKit.Popup
         [Tooltip("Tapping the overlay closes the popup like its close button. Turn off where a stray tap would lose something.")]
         [SerializeField] private bool _closeOnBlockerTap = true;
 
+        /// <summary>Builds one in code, for tests and prototypes; a game usually has an asset per popup.</summary>
+        public static PopupData Create(GameObject prefab, PopupAnimationData open = default, PopupAnimationData close = default,
+            bool isModal = true, bool closeOnBlockerTap = true)
+        {
+            var data = CreateInstance<PopupData>();
+            data._prefab = prefab;
+            data._openAnimation = open;
+            data._closeAnimation = close;
+            data._isModal = isModal;
+            data._closeOnBlockerTap = closeOnBlockerTap;
+            return data;
+        }
+
         public GameObject Prefab => _prefab;
 
         public PopupAnimationData OpenAnimation => _openAnimation;

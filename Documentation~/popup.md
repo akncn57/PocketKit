@@ -35,6 +35,7 @@ builder.RegisterPopupSystem();                  // finds PopupSystem in the scop
 - **PopupData** (`Create → Popup → Popup Data`): prefab, open and close animation (type, duration, LitMotion
   `Ease`, magnitude), modal or not, close on blocker tap. Types: `None`, `Fade`, `Scale`, `Punch`, four slides.
   Magnitude is the slide offset in pixels (default 300) or the punch strength (default 0.2). Punch ignores the ease.
+- **In code:** `PopupData.Create(prefab, open, close)` builds the data without an asset.
 - **Motions** run on unscaled time (`MotionScheduler.UpdateIgnoreTimeScale`), so popups move while the game is paused.
   A close starts from wherever the open animation was. `None` finishes at once.
 - **Stack:** a covered popup is hidden through its `CanvasGroup`, not `SetActive`, so it comes back exactly as
