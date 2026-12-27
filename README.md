@@ -91,7 +91,7 @@ Click a module for its page: what it is for, examples and the details.
 In Unity, open **Window → Package Manager → + → Install package from git URL** and paste:
 
 ```
-https://github.com/akncn57/PocketKit.git#v0.2.0
+https://github.com/akncn57/PocketKit.git
 ```
 
 Some modules need one more package:

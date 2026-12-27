@@ -10,7 +10,7 @@ libraries go into your project's `Packages/manifest.json` next to it:
 ```json
 {
   "dependencies": {
-    "com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git#v0.2.0",
+    "com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git",
     "jp.hadashikick.vcontainer": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.19.0",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
     "com.annulusgames.lit-motion": "https://github.com/annulusgames/LitMotion.git?path=src/LitMotion/Assets/LitMotion#v2.0.2"
