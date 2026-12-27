@@ -4,6 +4,8 @@
 
 Saves that survive the app closing at any moment, with a backup and a way to bring old saves up to date.
 
+![A save cut off halfway leaves the last complete save in place](images/how-save.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.Save, PocketKit.Save.DI |

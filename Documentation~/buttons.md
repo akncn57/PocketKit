@@ -4,6 +4,8 @@
 
 A button in one line of code: its text, its look, its press animation and what it does.
 
+![A button built line by line, where a double tap counts once](images/how-buttons.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.Buttons, PocketKit.Buttons.DI |
