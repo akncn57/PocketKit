@@ -5,6 +5,8 @@
 - `PopupSystem`: a listener of `Opened` or `Closed` that throws is logged and no longer leaves the blocker on the screen.
 - `PopupSystem`: an open popup the game destroys itself takes its blocker with it and uncovers the popup under it.
 - A popup covered while its open animation runs stays hidden.
+- Plural rules for Arabic, Hebrew, Hindi, Icelandic, Latvian, Lithuanian, Romanian and Slovenian, and for Danish
+  fractions. The Localization window now asks for all forms of these languages, and its preview shows each of them.
 
 ## [0.2.0] - 2026-12-27
 

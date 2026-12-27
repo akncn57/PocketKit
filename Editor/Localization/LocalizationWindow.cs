@@ -503,9 +503,8 @@ namespace PocketKit.Localization.Editor
             return box;
         }
 
-        // 1, 2 and 5 show every plural form, Russian's three too.
         private static string Samples(string code, string text) => LocalizationCheck.HasSlots(text)
-            ? string.Join("   ·   ", new[] { 1, 2, 5 }
+            ? string.Join("   ·   ", LocalizationCheck.Examples(code)
                 .Select(number => LocalizationCheck.Preview(code, text, number)).Where(sample => sample != null))
             : string.Empty;
 

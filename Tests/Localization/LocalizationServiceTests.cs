@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Linq;
 using System.Text.RegularExpressions;
 using PocketKit.Localization;
 using NUnit.Framework;
@@ -149,6 +151,34 @@ namespace PocketKit.Tests
         [TestCase("zh-Hant", 7, 0)]
         public void Plural_FollowsTheLanguagesRule(string code, double number, int form) =>
             Assert.That(PluralRules.Index(code, number, 3), Is.EqualTo(form));
+
+        // The form of each number, from CLDR 48.
+        [TestCase("ar", "0:0 1:1 2:2 3:3 10:3 11:4 99:4 100:5 102:5 103:3 111:4 200:5 1.5:5")]
+        [TestCase("he", "0:2 1:0 2:1 3:2 20:2 0.5:0 1.5:2")]
+        [TestCase("hi", "0:0 1:0 2:1 0.5:0 1.5:1")]
+        [TestCase("is", "0:1 1:0 2:1 11:1 21:0 101:0 111:1 1.5:1")]
+        [TestCase("lt", "0:2 1:0 2:1 9:1 10:2 11:2 19:2 20:2 21:0 22:1 111:2 1.5:1")]
+        [TestCase("lv", "0:0 1:1 2:2 9:2 10:0 11:0 19:0 20:0 21:1 22:2 111:0 1.5:2")]
+        [TestCase("ro", "0:1 1:0 2:1 19:1 20:2 100:2 101:1 119:1 120:2 1.5:1")]
+        [TestCase("sl", "0:3 1:0 2:1 3:2 4:2 5:3 11:3 101:0 102:1 103:2 1.5:2")]
+        [TestCase("da", "0:1 1:0 2:1 0.5:0 1.5:0 2.5:1")]
+        public void Plural_FollowsCldr(string code, string expected)
+        {
+            var forms = PluralRules.Forms(code);
+            var actual = expected.Split(' ').Select(pair => pair.Split(':')[0]).Select(number =>
+                $"{number}:{PluralRules.Index(code, double.Parse(number, CultureInfo.InvariantCulture), forms)}");
+
+            Assert.That(string.Join(" ", actual), Is.EqualTo(expected));
+        }
+
+        [TestCase("ar")]
+        [TestCase("lv")]
+        public void Plural_WithOnlyOneAndMany_StillReadsRight(string code)
+        {
+            Assert.That(PluralRules.Index(code, 0, 2), Is.EqualTo(1));
+            Assert.That(PluralRules.Index(code, 1, 2), Is.EqualTo(0));
+            Assert.That(PluralRules.Index(code, 2, 2), Is.EqualTo(1));
+        }
 
         [Test]
         public void Plural_WithFewerForms_UsesTheLast() => Assert.That(PluralRules.Index("ru", 5, 1), Is.EqualTo(0));
