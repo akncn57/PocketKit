@@ -1,0 +1,31 @@
+{
+    "name": "PocketKit.Buttons.DI",
+    "rootNamespace": "PocketKit.Buttons.DI",
+    "references": [
+        "PocketKit.Buttons",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_VCONTAINER",
+        "POCKETKIT_LITMOTION"
+    ],
+    "versionDefines": [
+        {
+            "name": "jp.hadashikick.vcontainer",
+            "expression": "",
+            "define": "POCKETKIT_VCONTAINER"
+        },
+        {
+            "name": "com.annulusgames.lit-motion",
+            "expression": "",
+            "define": "POCKETKIT_LITMOTION"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -53,6 +53,7 @@ Click a module for its page: what it is for, examples and the details.
 | Module | What you get |
 |---|---|
 | [**Popup**](Documentation~/popup.md) | Popup stack with animations, a blocker that covers the notch, and Android's back button. |
+| [**Buttons**](Documentation~/buttons.md) | A button in one line of code: text, look, press animation, click. No double taps. |
 | [**RecyclingList**](Documentation~/recycling-list.md) | Lists and grids of hundreds of items for the cost of the rows on screen. |
 | [**Herald**](Documentation~/herald.md) | Daily reward, offer, "rate us": one queue decides what opens by itself, and when. |
 | [**Localization**](Documentation~/localization.md) | Texts by key, plural rules per language, and an editor window that finds what is missing. |
@@ -99,7 +100,7 @@ Some modules need one more package:
 
 | To use | Add |
 |---|---|
-| Popup | [LitMotion](https://github.com/annulusgames/LitMotion) |
+| Popup, Buttons | [LitMotion](https://github.com/annulusgames/LitMotion) |
 | Herald | [UniTask](https://github.com/Cysharp/UniTask) |
 | The ready-made dependency injection setup | [VContainer](https://github.com/hadashiA/VContainer) |
 

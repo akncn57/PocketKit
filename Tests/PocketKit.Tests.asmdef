@@ -21,6 +21,8 @@
         "PocketKit.Localization.DI",
         "PocketKit.Localization.Editor",
         "PocketKit.Audio",
+        "PocketKit.Buttons",
+        "PocketKit.Buttons.DI",
         "PocketKit.Analytics",
         "PocketKit.Analytics.DI",
         "PocketKit.RemoteConfig",

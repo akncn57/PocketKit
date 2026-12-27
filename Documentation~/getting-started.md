@@ -24,7 +24,7 @@ libraries go into your project's `Packages/manifest.json` next to it:
 |---|---|
 | VContainer | the `.DI` assemblies; you create the objects yourself |
 | UniTask | Herald |
-| LitMotion | Popup |
+| LitMotion | Popup, Buttons |
 
 The libraries are found by package name, so they have to be installed as packages. A copy under `Assets/` is not seen.
 
