@@ -5,8 +5,8 @@
     <LangVersion>9</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../Runtime/EventBus/**/*.cs;../Runtime/Simulation/**/*.cs;../Runtime/Json/**/*.cs" />
-    <Compile Include="../Tests/EventBus/**/*.cs;../Tests/Simulation/**/*.cs;../Tests/Json/**/*.cs" />
+    <Compile Include="../Runtime/EventBus/**/*.cs;../Runtime/Simulation/**/*.cs;../Runtime/Json/**/*.cs;../Runtime/Save/*.cs" />
+    <Compile Include="../Tests/EventBus/**/*.cs;../Tests/Simulation/**/*.cs;../Tests/Json/**/*.cs;../Tests/Save/**/*.cs" Exclude="../Tests/Save/SaveContainerTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
