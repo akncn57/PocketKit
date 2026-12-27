@@ -10,6 +10,7 @@ Start with [Getting started](getting-started.md), then read only the modules you
 | [Simulation](simulation.md) | How does gameplay give the same result at 30 and 120 FPS? |
 | [Json](json.md) | How do I load level files and get a clear error when one is wrong? |
 | [Popup](popup.md) | How do popups stack, animate, block the background and handle back? |
+| [Buttons](buttons.md) | How do I make buttons in code, with animations and no double taps? |
 | [RecyclingList](recycling-list.md) | How do I show hundreds of rows on a cheap phone? |
 | [Herald](herald.md) | Who decides which screen opens by itself in the menu, and when? |
 | [Localization](localization.md) | How do texts follow the player's language? |

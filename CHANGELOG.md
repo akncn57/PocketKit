@@ -7,6 +7,7 @@
 - A popup covered while its open animation runs stays hidden.
 - Plural rules for Arabic, Hebrew, Hindi, Icelandic, Latvian, Lithuanian, Romanian and Slovenian, and for Danish
   fractions. The Localization window now asks for all forms of these languages, and its preview shows each of them.
+- Buttons module: makes buttons in code with a text, a look, a press animation and a cooldown against double taps.
 
 ## [0.2.0] - 2026-12-27
 

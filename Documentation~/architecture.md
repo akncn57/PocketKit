@@ -7,7 +7,7 @@
 ```
 Runtime/
   EventBus  Simulation  Json                      plain C#, no UnityEngine
-  Popup  RecyclingList  Herald  Audio
+  Popup  Buttons  RecyclingList  Herald  Audio
   Localization  Analytics  RemoteConfig           Unity
   <Module>/DI                                     VContainer registration, nothing else
   <Module>/Firebase                               adapter, empty without the SDK
