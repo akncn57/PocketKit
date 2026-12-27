@@ -4,6 +4,8 @@
 
 A small strict reader and writer for level files and saves, where a typo in a file should be an error with a line number and not a silent default.
 
+![A duplicate key is reported with its line and column](images/how-json.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.Json |

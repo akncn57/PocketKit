@@ -4,6 +4,8 @@
 
 Tune a live game from a console, without the console ever being able to break it.
 
+![A console value is kept between the limits set in the game](images/how-remoteconfig.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.RemoteConfig, .DI, .Firebase |

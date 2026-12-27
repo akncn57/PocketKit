@@ -4,6 +4,8 @@
 
 The game says what happened; which backend hears it is decided in one line.
 
+![Events wait in order until the backend is ready](images/how-analytics.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.Analytics, .DI, .Firebase |

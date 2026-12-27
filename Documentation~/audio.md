@@ -4,6 +4,8 @@
 
 Sounds tuned in assets and played on a fixed number of voices, with crossfading music.
 
+![An important sound takes the voice of the least important one](images/how-audio.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.Audio, PocketKit.Audio.DI |

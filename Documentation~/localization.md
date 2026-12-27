@@ -4,6 +4,8 @@
 
 Texts by key, plural rules per language and an editor window that finds what is missing before a player does.
 
+![The same keys in three languages, with the source language as the fallback](images/how-localization.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.Localization, .Labels, .DI, .Editor |
