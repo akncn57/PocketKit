@@ -2,7 +2,7 @@
   "name": "com.akncn57.pocketkit",
   "version": "0.2.0",
   "displayName": "PocketKit",
-  "description": "Building blocks for mobile games: popups, recycling lists, a deterministic game loop, localization, audio, analytics, remote config, events and JSON. Small modules that work on their own or together.",
+  "description": "Building blocks for mobile games: popups, buttons, recycling lists, safe saves, a deterministic game loop, localization, audio, analytics, remote config, events and JSON. Small modules that work on their own or together.",
   "unity": "6000.0",
   "license": "MIT",
   "documentationUrl": "https://github.com/akncn57/PocketKit/blob/main/Documentation~/index.md",

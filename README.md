@@ -18,7 +18,7 @@
 </p>
 
 The parts every mobile game needs and nobody wants to write twice: popups, long lists, a deterministic game loop,
-translations, sound, analytics and remote config. Ten small Unity modules; take one or take them all.
+safe saves, buttons, translations, sound, analytics and remote config. Twelve small Unity modules; take one or take them all.
 
 <table align="center">
   <tr>
