@@ -13,6 +13,7 @@
         "PocketKit.Herald.DI",
         "UniTask",
         "PocketKit.Popup",
+        "LitMotion",
         "PocketKit.RecyclingList",
         "UnityEngine.UI",
         "PocketKit.Localization",
