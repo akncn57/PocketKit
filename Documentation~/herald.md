@@ -4,6 +4,8 @@
 
 A mobile game's menu wants to open five things at once: the daily reward, an offer, "rate us". Herald opens them one at a time, in one order, within limits set in one asset.
 
+![Screens open one at a time in the order of the lineup](images/how-herald.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.Herald, PocketKit.Herald.DI |

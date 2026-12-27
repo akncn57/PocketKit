@@ -1,6 +1,6 @@
 {
   "name": "com.akncn57.pocketkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "PocketKit",
   "description": "Building blocks for mobile games: popups, recycling lists, a deterministic game loop, localization, audio, analytics, remote config, events and JSON. Small modules that work on their own or together.",
   "unity": "6000.0",
@@ -8,13 +8,32 @@
   "documentationUrl": "https://github.com/akncn57/PocketKit/blob/main/Documentation~/index.md",
   "changelogUrl": "https://github.com/akncn57/PocketKit/blob/main/CHANGELOG.md",
   "licensesUrl": "https://github.com/akncn57/PocketKit/blob/main/LICENSE.md",
-  "keywords": ["mobile", "ios", "android", "popup", "localization", "audio", "event bus", "recycling list"],
-  "author": { "name": "Akın Can Hançer", "url": "https://github.com/akncn57" },
+  "keywords": [
+    "mobile",
+    "ios",
+    "android",
+    "popup",
+    "localization",
+    "audio",
+    "event bus",
+    "recycling list"
+  ],
+  "author": {
+    "name": "Akın Can Hançer",
+    "url": "https://github.com/akncn57"
+  },
   "dependencies": {
     "com.unity.ugui": "2.0.0",
     "com.unity.modules.audio": "1.0.0",
     "com.unity.modules.imgui": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.uielements": "1.0.0"
-  }
+  },
+  "samples": [
+    {
+      "displayName": "Demo",
+      "description": "One screen with a list of 1,000 rows, stacked popups and four languages. Needs LitMotion.",
+      "path": "Samples~/Demo"
+    }
+  ]
 }

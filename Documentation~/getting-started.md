@@ -10,7 +10,7 @@ libraries go into your project's `Packages/manifest.json` next to it:
 ```json
 {
   "dependencies": {
-    "com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git#v0.1.0",
+    "com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git#v0.2.0",
     "jp.hadashikick.vcontainer": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.19.0",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
     "com.annulusgames.lit-motion": "https://github.com/annulusgames/LitMotion.git?path=src/LitMotion/Assets/LitMotion#v2.0.2"
@@ -60,7 +60,12 @@ early in the app's start.
 Without VContainer the same objects are plain constructors: `new EventBus(Debug.LogException)`,
 `new SimulationRunner(new GameClock(60, 5))`, `new SoundPlayer(new UnitySoundOutput())`.
 
-## 4. Run the tests (optional)
+## 4. Try the demo (optional)
+
+In the Package Manager, select PocketKit, open **Samples** and import **Demo**. Open its scene in a portrait Game view and
+press Play. It needs LitMotion.
+
+## 5. Run the tests (optional)
 
 Add the package to `testables` in `manifest.json`, then open **Window → General → Test Runner → EditMode**. The tests need
 all three libraries.

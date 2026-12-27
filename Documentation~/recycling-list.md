@@ -4,6 +4,8 @@
 
 A list of hundreds of rows for the cost of the rows on screen.
 
+![A row that leaves the screen is handed to the next item](images/how-recycling.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.RecyclingList |

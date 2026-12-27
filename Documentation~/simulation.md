@@ -4,6 +4,8 @@
 
 Gameplay that gives the same result on every phone, whatever its frame rate: replays, solvers and tests run the same code as the game.
 
+![30 and 120 FPS reach the same tick with the same result](images/how-simulation.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.Simulation (VContainer glue: PocketKit.DI) |

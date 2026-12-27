@@ -4,6 +4,8 @@
 
 Systems tell each other what happened without knowing each other: the score reacts to `UnitDiedEvent`, the unit never hears of the score.
 
+![One event reaches three listeners, one of which fails](images/how-eventbus.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.Events |

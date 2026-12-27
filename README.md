@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#install"><img src="https://img.shields.io/badge/Unity-6000.0%2B-17233F?logo=unity" alt="Unity 6000.0 or newer"></a>
   <img src="https://img.shields.io/badge/platform-iOS%20%7C%20Android-4FC3A1" alt="iOS and Android">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-6C8CFF" alt="Version 0.1.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-6C8CFF" alt="Version 0.2.0"></a>
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-FFC24B" alt="MIT license"></a>
 </p>
 
@@ -19,6 +19,21 @@
 
 The parts every mobile game needs and nobody wants to write twice: popups, long lists, a deterministic game loop,
 translations, sound, analytics and remote config. Ten small Unity modules; take one or take them all.
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="Documentation~/images/demo-list.gif" width="250" alt="Scrolling a list of 1,000 players with 8 or 9 cells"></td>
+    <td align="center"><img src="Documentation~/images/demo-popup.gif" width="250" alt="A second popup opens over the first and closes again"></td>
+    <td align="center"><img src="Documentation~/images/demo-language.gif" width="250" alt="Switching between four languages"></td>
+  </tr>
+  <tr>
+    <td align="center">1,000 rows, 9 cells</td>
+    <td align="center">Stacked popups</td>
+    <td align="center">Four languages, live</td>
+  </tr>
+</table>
+
+<p align="center"><i>The demo that comes with the package, running in Unity.</i></p>
 
 ## Modules
 
@@ -49,6 +64,20 @@ Click a module for its page: what it is for, examples and the details.
 | [**Analytics**](Documentation~/analytics.md) | Log events once, choose the backend in one line. Firebase adapter included. |
 | [**RemoteConfig**](Documentation~/remote-config.md) | Change values from a console, with limits and fallbacks. Firebase adapter included. |
 
+## How it works
+
+**RecyclingList** gives the row that leaves the screen to the next item.
+[Read more](Documentation~/recycling-list.md)
+
+<p align="center"><img src="Documentation~/images/how-recycling.gif" width="720" alt="A row that scrolls off the top moves to the bottom and shows the next player"></p>
+
+**Popup** keeps a stack, so the popup underneath comes back exactly as it was. [Read more](Documentation~/popup.md)
+
+<p align="center"><img src="Documentation~/images/how-popup.gif" width="720" alt="The layers PopupSystem keeps while two popups open and close"></p>
+
+[EventBus](Documentation~/event-bus.md), [Simulation](Documentation~/simulation.md) and
+[Herald](Documentation~/herald.md) have their own drawings.
+
 ## Why PocketKit
 
 - **Take only what you need.** Each module is its own assembly, and modules do not depend on each other.
@@ -62,7 +91,7 @@ Click a module for its page: what it is for, examples and the details.
 In Unity, open **Window → Package Manager → + → Install package from git URL** and paste:
 
 ```
-https://github.com/akncn57/PocketKit.git#v0.1.0
+https://github.com/akncn57/PocketKit.git#v0.2.0
 ```
 
 Some modules need one more package:
@@ -74,6 +103,8 @@ Some modules need one more package:
 | The ready-made dependency injection setup | [VContainer](https://github.com/hadashiA/VContainer) |
 
 The exact lines to copy are in [Getting started](Documentation~/getting-started.md).
+
+**Try the demo:** in the Package Manager, select PocketKit, open **Samples** and import **Demo**. It needs LitMotion.
 
 ## Quick look
 
@@ -114,7 +145,7 @@ int hearts = _config.GetInt("hearts", fallback: 3, min: 1, max: 10);
 
 ## Status
 
-Version 0.1, in active development. Ideas and bug reports are welcome in
+Version 0.2, in active development. Ideas and bug reports are welcome in
 [Issues](https://github.com/akncn57/PocketKit/issues).
 
 ## License

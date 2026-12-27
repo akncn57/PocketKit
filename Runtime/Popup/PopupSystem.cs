@@ -14,7 +14,7 @@ namespace PocketKit.Popup
     /// </summary>
     public sealed class PopupSystem : MonoBehaviour
     {
-        [Tooltip("Where popups are spawned, inside the canvas.")]
+        [Tooltip("Where popups are spawned, inside the canvas. Empty: this object.")]
         [SerializeField] private Transform _popupContainer;
 
         [Tooltip("Sorting order of the first popup's blocker. The popup above it gets +1, the next stacked popup +2 and +3.")]
@@ -64,7 +64,7 @@ namespace PocketKit.Popup
             if (data.Prefab == null)
                 throw new ArgumentException($"PopupData '{data.name}' has no prefab.", nameof(data));
 
-            var instance = _factory.Spawn(data.Prefab, _popupContainer);
+            var instance = _factory.Spawn(data.Prefab, Container);
 
             if (!instance.TryGetComponent<T>(out var popup))
             {
@@ -151,6 +151,8 @@ namespace PocketKit.Popup
             return true;
         }
 
+        private Transform Container => _popupContainer != null ? _popupContainer : transform;
+
         private PopupBase Top() => _stack.Count == 0 ? null : _stack[_stack.Count - 1];
 
         // Hides or shows a popup together with its blocker, so only one dark layer is ever on screen.
@@ -195,8 +197,8 @@ namespace PocketKit.Popup
         private GameObject CreateBlocker(int sortingOrder)
         {
             var blocker = new GameObject("ModalBlocker", typeof(RectTransform), typeof(Image));
-            blocker.layer = _popupContainer.gameObject.layer;
-            blocker.transform.SetParent(_popupContainer, false);
+            blocker.layer = Container.gameObject.layer;
+            blocker.transform.SetParent(Container, false);
 
             // Own canvas and raycaster, so it sorts against popups by order instead of by depth.
             blocker.AddComponent<Canvas>();
@@ -204,7 +206,7 @@ namespace PocketKit.Popup
             SetSortingOrder(blocker, sortingOrder);
 
             var rect = blocker.GetComponent<RectTransform>();
-            var parent = _popupContainer as RectTransform;
+            var parent = Container as RectTransform;
             var screen = ScreenRectIn(parent);
 
             if (screen.HasValue)

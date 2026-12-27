@@ -1,0 +1,36 @@
+{
+    "name": "PocketKit.Demo",
+    "rootNamespace": "PocketKit.Demo",
+    "references": [
+        "PocketKit.Events",
+        "PocketKit.Popup",
+        "PocketKit.RecyclingList",
+        "PocketKit.Localization",
+        "LitMotion",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_LITMOTION"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.annulusgames.lit-motion",
+            "expression": "",
+            "define": "POCKETKIT_LITMOTION"
+        },
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "",
+            "define": "POCKETKIT_INPUT_SYSTEM"
+        }
+    ],
+    "noEngineReferences": false
+}
