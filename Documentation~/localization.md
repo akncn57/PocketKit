@@ -94,7 +94,8 @@ PlayerPrefs.SetString("language", _localization.Language);
   in the folder you pick. The first language is the source language. `_keys.json` (notes, limits) stays out of the build.
 - **Keys** look like `menu.play`; the part before the first dot is the group.
 - **Plurals and numbers:** `{0:one|many}` picks the form by the language's CLDR rule (`PluralRules`), `{0:N0}` uses its
-  separators. `Upper` follows the language too (Turkish `i` becomes `İ`).
+  separators. Forms are written in CLDR's order: Arabic takes six (`zero|one|two|few|many|other`), Latvian `zero|one|other`,
+  Slovenian `one|two|few|other`. `Upper` follows the language too (Turkish `i` becomes `İ`).
 - **`LocalizedLabel`** keeps a fixed TMP text in the player's language. Texts that code writes must be read again on `Changed`.
 - **`LocalizedText`** is the static door for code no container builds. A `LocalizationKey` turns into its text by itself
   when read as a string. In the editor it answers with the source language. Tests that call `Use` must call `Use(null)` after.

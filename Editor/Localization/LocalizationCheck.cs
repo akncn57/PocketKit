@@ -100,6 +100,22 @@ namespace PocketKit.Localization.Editor
             }
         }
 
+        /// <summary>Numbers that show every plural form of the language: 1, 2 and 5, and more where those miss one.</summary>
+        public static IReadOnlyList<int> Examples(string code)
+        {
+            var numbers = new SortedSet<int> { 1, 2, 5 };
+            var forms = PluralRules.Forms(code);
+            var seen = new HashSet<int>(numbers.Select(number => PluralRules.Index(code, number, forms)));
+
+            for (var number = 0; seen.Count < forms && number <= 100; number++)
+            {
+                if (seen.Add(PluralRules.Index(code, number, forms)))
+                    numbers.Add(number);
+            }
+
+            return numbers.ToList();
+        }
+
         private static string Fault(string code, string text, string source)
         {
             // A text without places is shown as it is, so a lone brace in it does no harm.

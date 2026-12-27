@@ -154,6 +154,27 @@ namespace PocketKit.Tests
             Assert.That(State(check, "ru", "{0} абвгдежзийклмн"), Is.EqualTo(LocalizationState.TooLong));
         }
 
+        [TestCase("ar", "{0:a|b|c|d|e|f}", LocalizationState.Fine)]
+        [TestCase("ar", "{0:a|b}", LocalizationState.Broken)]
+        [TestCase("sl", "{0:a|b|c|d}", LocalizationState.Fine)]
+        [TestCase("ro", "{0:a|b|c}", LocalizationState.Fine)]
+        public void Check_AsksForTheLanguagesOwnForms(string code, string text, LocalizationState expected)
+        {
+            var sheet = new LocalizationSheet(new[] { new LanguageInfo("en", "English"), new LanguageInfo(code, code) });
+            sheet.AddKey("game.coins");
+            sheet.SetText("en", "game.coins", "{0:coin|coins}");
+            sheet.SetText(code, "game.coins", text);
+
+            Assert.That(new LocalizationCheck(sheet).State(code, "game.coins", out _), Is.EqualTo(expected));
+        }
+
+        [TestCase("en", new[] { 1, 2, 5 })]
+        [TestCase("ru", new[] { 1, 2, 5 })]
+        [TestCase("ar", new[] { 0, 1, 2, 5, 11, 100 })]
+        [TestCase("ro", new[] { 1, 2, 5, 20 })]
+        public void Examples_ShowEveryForm(string code, int[] expected) =>
+            Assert.That(LocalizationCheck.Examples(code), Is.EqualTo(expected));
+
         [Test]
         public void Check_LeavesALoneBraceInPlainTextAlone()
         {
