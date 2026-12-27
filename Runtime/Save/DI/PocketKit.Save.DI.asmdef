@@ -1,0 +1,25 @@
+{
+    "name": "PocketKit.Save.DI",
+    "rootNamespace": "PocketKit.Save.DI",
+    "references": [
+        "PocketKit.Save",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_VCONTAINER"
+    ],
+    "versionDefines": [
+        {
+            "name": "jp.hadashikick.vcontainer",
+            "expression": "",
+            "define": "POCKETKIT_VCONTAINER"
+        }
+    ],
+    "noEngineReferences": false
+}

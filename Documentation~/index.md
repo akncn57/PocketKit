@@ -9,6 +9,7 @@ Start with [Getting started](getting-started.md), then read only the modules you
 | [EventBus](event-bus.md) | How do systems react to each other without references? |
 | [Simulation](simulation.md) | How does gameplay give the same result at 30 and 120 FPS? |
 | [Json](json.md) | How do I load level files and get a clear error when one is wrong? |
+| [Save](save.md) | How do I keep the player's progress safe? |
 | [Popup](popup.md) | How do popups stack, animate, block the background and handle back? |
 | [RecyclingList](recycling-list.md) | How do I show hundreds of rows on a cheap phone? |
 | [Herald](herald.md) | Who decides which screen opens by itself in the menu, and when? |

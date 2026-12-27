@@ -46,6 +46,7 @@ Click a module for its page: what it is for, examples and the details.
 | [**EventBus**](Documentation~/event-bus.md) | Systems react to each other without references. Struct events, no allocation per publish. |
 | [**Simulation**](Documentation~/simulation.md) | Fixed-tick loop: the same input gives the same result on every phone. Pause and game speed built in. |
 | [**Json**](Documentation~/json.md) | Strict reader and writer for levels and saves. Every error names its line and column. |
+| [**Save**](Documentation~/save.md) | Saves that survive the app closing halfway, with a backup and upgrades for old ones. |
 
 **Interface and sound**
 

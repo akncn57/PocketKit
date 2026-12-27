@@ -6,7 +6,7 @@
 
 ```
 Runtime/
-  EventBus  Simulation  Json                      plain C#, no UnityEngine
+  EventBus  Simulation  Json  Save                plain C#, no UnityEngine
   Popup  RecyclingList  Herald  Audio
   Localization  Analytics  RemoteConfig           Unity
   <Module>/DI                                     VContainer registration, nothing else
@@ -21,8 +21,8 @@ other either, so taking one never drags in the rest.
 
 ## The rules behind the code
 
-- **Plain C# where Unity is not needed.** `noEngineReferences` is on for EventBus, Simulation and Json, so the compiler
-  keeps them that way and their tests run in milliseconds.
+- **Plain C# where Unity is not needed.** `noEngineReferences` is on for EventBus, Simulation, Json and Save, so the
+  compiler keeps them that way and their tests run in milliseconds.
 - **The game owns the numbers.** Tick rate, voices, cooldowns and fallbacks come in as parameters or assets.
 - **The outside world sits behind a small interface.** `ISoundOutput`, `IAnalyticsSender`, `IRemoteConfigSource`,
   `IHeraldStage`, `IHeraldMemory`, `IPopupFactory`: the rules are tested with fakes, and a backend is swapped in one line.

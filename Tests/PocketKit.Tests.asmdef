@@ -24,6 +24,8 @@
         "PocketKit.Analytics",
         "PocketKit.Analytics.DI",
         "PocketKit.RemoteConfig",
+        "PocketKit.Save",
+        "PocketKit.Save.DI",
         "Unity.TextMeshPro"
     ],
     "includePlatforms": [
