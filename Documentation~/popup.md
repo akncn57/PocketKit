@@ -12,27 +12,89 @@ A stack of popups with animations, a dark blocker that covers the notch strips t
 | Needs | LitMotion, uGUI; VContainer for the glue |
 | Source | Runtime/Popup |
 
-## Use
+## What it is for
 
-Stack-based popups for uGUI. The newest popup is on top; the one under it hides until the top one closes.
-Popup knows no game code: each popup is a prefab with its own `PopupBase` subclass and a `PopupData` asset.
+One popup is easy. The trouble starts with the second: a settings window opens over a pause window, taps fall through to the
+game, two dark layers pile up, and the back button closes the wrong thing. `PopupSystem` takes care of that, and each popup
+only knows its own content.
+
+## How it works
+
+1. Each popup is a **prefab** with its own script, and a **PopupData** asset that says how it opens and closes.
+2. `Open` puts it on top of the stack, with a dark blocker behind it that catches taps.
+3. If another popup was open, it hides and waits.
+4. `Close` plays the close animation, destroys the popup and shows the one that waited, exactly as it was left.
+
+## Step by step
+
+**1. Put a `PopupSystem` in the scene.** Add the component to an object that fills your UI canvas. Popups appear under it.
+
+**2. Write the popup**
 
 ```csharp
+using System;
+using PocketKit.Popup;
+using UnityEngine;
+using UnityEngine.UI;
+
 public sealed class PausePopup : PopupBase
 {
     [SerializeField] private Button _resume;
 
-    protected override void OnBlockerTapped() => PressIfUsable(_resume);   // the way out is Resume, not X
-}
+    public event Action Resumed;
 
-var pause = _popups.Open<PausePopup>(_pauseData);
-_popups.Close(pause);
+    protected override void Awake()
+    {
+        base.Awake();   // the animations need it
+        _resume.onClick.AddListener(() =>
+        {
+            Resumed?.Invoke();
+            PopupSystem.Close(this);
+        });
+    }
+
+    // Tapping outside, or Android's back button, presses Resume:
+    protected override void OnBlockerTapped() => PressIfUsable(_resume);
+}
 ```
+
+**3. Make the prefab.** On its root: `CanvasGroup`, `Canvas`, `GraphicRaycaster` and `PausePopup`. A popup with an X button puts
+it in the **Close Button** field and needs no code to close.
+
+**4. Make the data.** `Create → Popup → Popup Data`. Set the prefab, turn on **Is Modal** and choose the animations. Scale
+with 0.3 seconds is a good start.
+
+**5. Open it**
 
 ```csharp
-// In a LifetimeScope (PocketKit.Popup.DI). Popups spawn through the scope, so they get [Inject]:
-builder.RegisterPopupSystem();                  // finds PopupSystem in the scope's hierarchy; or pass the instance
+[SerializeField] private PopupSystem _popups;
+[SerializeField] private PopupData _pauseData;
+
+public void Pause()
+{
+    _clock.SetPaused(true);
+    var popup = _popups.Open<PausePopup>(_pauseData);
+    popup.Resumed += () => _clock.SetPaused(false);
+}
 ```
+
+**With VContainer**, register the system, and popups get `[Inject]`:
+
+```csharp
+builder.RegisterPopupSystem();   // PocketKit.Popup.DI; finds PopupSystem in the scope's scene
+```
+
+## Common mistakes
+
+| What you see | Why |
+|---|---|
+| `Popup prefab '…' has no PausePopup on its root` | The script is on a child. It belongs on the prefab's root. |
+| The popup opens but its buttons do not react | It has a `Canvas` of its own without a `GraphicRaycaster`. |
+| A tap outside does nothing | **Is Modal** or **Close On Blocker Tap** is off, or the popup has no usable close button. |
+| Android's back button does nothing | Nothing calls `HandleBack`. See [below](#android-back-button). |
+| Text looks blurry or has no outline | The popup's canvas misses the TextMeshPro shader channels. See the details. |
+
+## Details
 
 - **PopupData** (`Create → Popup → Popup Data`): prefab, open and close animation (type, duration, LitMotion
   `Ease`, magnitude), modal or not, close on blocker tap. Types: `None`, `Fade`, `Scale`, `Punch`, four slides.
