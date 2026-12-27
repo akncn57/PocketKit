@@ -94,7 +94,7 @@ namespace PocketKit.Popup
 
             popup.PlayOpenAnimation(data.OpenAnimation);
             popup.OnOpened();
-            Opened?.Invoke(popup);
+            Raise(Opened, popup);
             return popup;
         }
 
@@ -103,24 +103,11 @@ namespace PocketKit.Popup
             if (popup == null || !_openPopups.TryGetValue(popup, out var data))
                 return;
 
-            _openPopups.Remove(popup);
-            var wasOnTop = Top() == popup;
-            _stack.Remove(popup);
-
-            // Only closing the visible popup uncovers the one beneath it.
-            if (wasOnTop)
-                Cover(Top(), false);
-
-            Closed?.Invoke(popup);
+            TakeOffStack(popup);
+            Raise(Closed, popup);
 
             // Removed right away, so the background is usable while the close animation plays.
-            if (_blockers.TryGetValue(popup, out var blocker))
-            {
-                _blockers.Remove(popup);
-
-                if (blocker != null)
-                    Destroy(blocker);
-            }
+            RemoveBlocker(popup);
 
             popup.PlayCloseAnimation(data.CloseAnimation, () =>
             {
@@ -151,9 +138,64 @@ namespace PocketKit.Popup
             return true;
         }
 
+        /// <summary>
+        /// The game destroyed an open popup itself instead of closing it: its blocker goes too and the popup under it
+        /// comes back. <see cref="Closed"/> is not raised, since this also happens when the scene unloads.
+        /// </summary>
+        internal void Forget(PopupBase popup)
+        {
+            // A popup that was closed is off the stack already.
+            if (!_openPopups.ContainsKey(popup))
+                return;
+
+            TakeOffStack(popup);
+            RemoveBlocker(popup);
+        }
+
         private Transform Container => _popupContainer != null ? _popupContainer : transform;
 
         private PopupBase Top() => _stack.Count == 0 ? null : _stack[_stack.Count - 1];
+
+        private void TakeOffStack(PopupBase popup)
+        {
+            _openPopups.Remove(popup);
+            var wasOnTop = Top() == popup;
+            _stack.Remove(popup);
+
+            // Only the visible popup uncovers the one beneath it.
+            if (wasOnTop)
+                Cover(Top(), false);
+        }
+
+        private void RemoveBlocker(PopupBase popup)
+        {
+            if (!_blockers.TryGetValue(popup, out var blocker))
+                return;
+
+            _blockers.Remove(popup);
+
+            if (blocker != null)
+                Destroy(blocker);
+        }
+
+        // One broken listener (e.g. analytics) must not leave a popup half open or its blocker on the screen.
+        private static void Raise(Action<PopupBase> handlers, PopupBase popup)
+        {
+            if (handlers == null)
+                return;
+
+            foreach (var handler in handlers.GetInvocationList())
+            {
+                try
+                {
+                    ((Action<PopupBase>)handler)(popup);
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogException(exception);
+                }
+            }
+        }
 
         // Hides or shows a popup together with its blocker, so only one dark layer is ever on screen.
         private void Cover(PopupBase popup, bool covered)

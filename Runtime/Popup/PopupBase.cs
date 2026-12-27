@@ -55,6 +55,9 @@ namespace PocketKit.Popup
 
             if (_closeButton != null)
                 _closeButton.onClick.RemoveListener(OnCloseButtonClicked);
+
+            if (PopupSystem != null)
+                PopupSystem.Forget(this);
         }
 
         public virtual void OnOpened()
@@ -109,6 +112,10 @@ namespace PocketKit.Popup
         {
             if (_canvasGroup == null)
                 return;
+
+            // An open animation still running would fade it back in under the popup on top.
+            if (hidden)
+                _motion.TryComplete();
 
             _canvasGroup.alpha = hidden ? 0f : 1f;
             _canvasGroup.interactable = !hidden;

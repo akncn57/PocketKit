@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+- `PopupSystem`: a listener of `Opened` or `Closed` that throws is logged and no longer leaves the blocker on the screen.
+- `PopupSystem`: an open popup the game destroys itself takes its blocker with it and uncovers the popup under it.
+- A popup covered while its open animation runs stays hidden.
+
 ## [0.2.0] - 2026-12-27
 
 - Animated drawings of how the modules work.
