@@ -4,6 +4,8 @@
 
 The red dot on a button that says "something is waiting here", and on every button that leads there.
 
+![A lit path lights the button above it, which counts everything under it](images/how-reddots.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.RedDots, PocketKit.RedDots.DI |

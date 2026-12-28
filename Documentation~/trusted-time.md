@@ -4,6 +4,8 @@
 
 The time from a server for everything that runs on while the game is closed, so changing the phone's clock gains nothing.
 
+![The phone's clock is set forward and the oven's timer does not move](images/how-trustedtime.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.TrustedTime, PocketKit.TrustedTime.Unity, PocketKit.TrustedTime.DI |

@@ -4,6 +4,8 @@
 
 One component that keeps your interface clear of the notch, the rounded corners and the home indicator.
 
+![The buttons move out from under the notch, and fit again when the screen turns](images/how-safearea.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.SafeArea |

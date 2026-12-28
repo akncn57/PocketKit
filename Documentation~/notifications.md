@@ -4,6 +4,8 @@
 
 Local notifications for a closed game: each feature says what it would send, one asset decides what goes out.
 
+![Three wishes go through the rules, and two reach the plan](images/how-notifications.gif)
+
 | | |
 |---|---|
 | Assemblies | PocketKit.Notifications, PocketKit.Notifications.Mobile, PocketKit.Notifications.DI, PocketKit.Notifications.Editor |
