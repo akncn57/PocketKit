@@ -69,6 +69,21 @@ Without VContainer the same objects are plain constructors: `new EventBus(Debug.
 In the Package Manager, select PocketKit, open **Samples** and import **Demo**. Open its scene in a portrait Game view and
 press Play. It needs LitMotion.
 
+<table align="center">
+  <tr>
+    <td align="center"><img src="images/demo-list.gif" width="250" alt="Scrolling a list of 1,000 players with 8 or 9 cells"></td>
+    <td align="center"><img src="images/demo-popup.gif" width="250" alt="A second popup opens over the first and closes again"></td>
+    <td align="center"><img src="images/demo-language.gif" width="250" alt="Switching between four languages"></td>
+  </tr>
+  <tr>
+    <td align="center">1,000 rows, 9 cells</td>
+    <td align="center">Stacked popups</td>
+    <td align="center">Four languages, live</td>
+  </tr>
+</table>
+
+<p align="center"><i>The demo that comes with the package, running in Unity.</i></p>
+
 ## 5. Run the tests (optional)
 
 Add the package to `testables` in `manifest.json`, then open **Window → General → Test Runner → EditMode**. The tests need

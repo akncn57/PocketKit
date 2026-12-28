@@ -21,20 +21,11 @@ The parts every mobile game needs and nobody wants to write twice: popups, long 
 safe saves, time that cannot be cheated with the phone's clock, buttons, red dots, notifications, translations, sound,
 analytics and remote config. Sixteen small Unity modules; take one or take them all.
 
-<table align="center">
-  <tr>
-    <td align="center"><img src="Documentation~/images/demo-list.gif" width="250" alt="Scrolling a list of 1,000 players with 8 or 9 cells"></td>
-    <td align="center"><img src="Documentation~/images/demo-popup.gif" width="250" alt="A second popup opens over the first and closes again"></td>
-    <td align="center"><img src="Documentation~/images/demo-language.gif" width="250" alt="Switching between four languages"></td>
-  </tr>
-  <tr>
-    <td align="center">1,000 rows, 9 cells</td>
-    <td align="center">Stacked popups</td>
-    <td align="center">Four languages, live</td>
-  </tr>
-</table>
+<p align="center">
+  <img src="Documentation~/images/overview.gif" width="100%" alt="A small game plays on a phone, from a level to the daily reward to a notification, and the module behind each moment lights up beside it">
+</p>
 
-<p align="center"><i>The demo that comes with the package, running in Unity.</i></p>
+<p align="center"><i>One small game, drawn, and the module behind each moment.</i></p>
 
 ## Modules
 
