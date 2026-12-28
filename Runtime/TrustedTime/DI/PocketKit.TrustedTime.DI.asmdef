@@ -1,0 +1,26 @@
+{
+    "name": "PocketKit.TrustedTime.DI",
+    "rootNamespace": "PocketKit.TrustedTime.DI",
+    "references": [
+        "PocketKit.TrustedTime",
+        "PocketKit.TrustedTime.Unity",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_VCONTAINER"
+    ],
+    "versionDefines": [
+        {
+            "name": "jp.hadashikick.vcontainer",
+            "expression": "",
+            "define": "POCKETKIT_VCONTAINER"
+        }
+    ],
+    "noEngineReferences": false
+}

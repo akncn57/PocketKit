@@ -10,7 +10,7 @@ libraries go into your project's `Packages/manifest.json` next to it:
 ```json
 {
   "dependencies": {
-    "com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git#v0.3.0",
+    "com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git#v0.4.0",
     "jp.hadashikick.vcontainer": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.19.0",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
     "com.annulusgames.lit-motion": "https://github.com/annulusgames/LitMotion.git?path=src/LitMotion/Assets/LitMotion#v2.0.2"
@@ -28,6 +28,7 @@ The part after `#` is the version. To update PocketKit, change it to a newer one
 | VContainer | the `.DI` assemblies; you create the objects yourself |
 | UniTask | Herald |
 | LitMotion | Popup, Buttons |
+| Unity's Mobile Notifications (`com.unity.mobile.notifications`, 2.4 or newer) | Notifications on real phones; the rest of the module stays |
 
 The libraries are found by package name, so they have to be installed as packages. A copy under `Assets/` is not seen.
 

@@ -1,0 +1,14 @@
+{
+    "name": "PocketKit.RedDots",
+    "rootNamespace": "PocketKit.RedDots",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

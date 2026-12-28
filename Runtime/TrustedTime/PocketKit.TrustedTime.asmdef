@@ -1,0 +1,14 @@
+{
+    "name": "PocketKit.TrustedTime",
+    "rootNamespace": "PocketKit.TrustedTime",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

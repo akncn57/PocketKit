@@ -1,8 +1,8 @@
 {
   "name": "com.akncn57.pocketkit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "displayName": "PocketKit",
-  "description": "Building blocks for mobile games: popups, buttons, recycling lists, safe saves, a deterministic game loop, localization, audio, analytics, remote config, events and JSON. Small modules that work on their own or together.",
+  "description": "Building blocks for mobile games: popups, buttons, red dots, recycling lists, safe areas, safe saves, trusted time, a deterministic game loop, local notifications, localization, audio, analytics, remote config, events and JSON. Small modules that work on their own or together.",
   "unity": "6000.0",
   "license": "MIT",
   "documentationUrl": "https://github.com/akncn57/PocketKit/blob/main/Documentation~/index.md",
@@ -16,7 +16,9 @@
     "localization",
     "audio",
     "event bus",
-    "recycling list"
+    "recycling list",
+    "notifications",
+    "safe area"
   ],
   "author": {
     "name": "Akın Can Hançer",
@@ -27,7 +29,8 @@
     "com.unity.modules.audio": "1.0.0",
     "com.unity.modules.imgui": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
-    "com.unity.modules.uielements": "1.0.0"
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0"
   },
   "samples": [
     {

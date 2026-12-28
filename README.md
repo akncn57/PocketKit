@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#install"><img src="https://img.shields.io/badge/Unity-6000.0%2B-17233F?logo=unity" alt="Unity 6000.0 or newer"></a>
   <img src="https://img.shields.io/badge/platform-iOS%20%7C%20Android-4FC3A1" alt="iOS and Android">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-6C8CFF" alt="Version 0.3.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-6C8CFF" alt="Version 0.4.0"></a>
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-FFC24B" alt="MIT license"></a>
 </p>
 
@@ -18,7 +18,8 @@
 </p>
 
 The parts every mobile game needs and nobody wants to write twice: popups, long lists, a deterministic game loop,
-safe saves, buttons, translations, sound, analytics and remote config. Twelve small Unity modules; take one or take them all.
+safe saves, time that cannot be cheated with the phone's clock, buttons, red dots, notifications, translations, sound,
+analytics and remote config. Sixteen small Unity modules; take one or take them all.
 
 <table align="center">
   <tr>
@@ -47,6 +48,7 @@ Click a module for its page: what it is for, examples and the details.
 | [**Simulation**](Documentation~/simulation.md) | Fixed-tick loop: the same input gives the same result on every phone. Pause and game speed built in. |
 | [**Json**](Documentation~/json.md) | Strict reader and writer for levels and saves. Every error names its line and column. |
 | [**Save**](Documentation~/save.md) | Saves that survive the app closing halfway, with a backup and upgrades for old ones. |
+| [**TrustedTime**](Documentation~/trusted-time.md) | Timers the player cannot skip by changing the phone's clock, and one turn of the day. |
 
 **Interface and sound**
 
@@ -55,6 +57,8 @@ Click a module for its page: what it is for, examples and the details.
 | [**Popup**](Documentation~/popup.md) | Popup stack with animations, a blocker that covers the notch, and Android's back button. |
 | [**Buttons**](Documentation~/buttons.md) | A button in one line of code: text, look, press animation, click. No double taps. |
 | [**RecyclingList**](Documentation~/recycling-list.md) | Lists and grids of hundreds of items for the cost of the rows on screen. |
+| [**SafeArea**](Documentation~/safe-area.md) | One component keeps the whole canvas clear of the notch. No `Update`. |
+| [**RedDots**](Documentation~/red-dots.md) | Light `shop.gift`, and the button for `shop` lights too. With counts. |
 | [**Herald**](Documentation~/herald.md) | Daily reward, offer, "rate us": one queue decides what opens by itself, and when. |
 | [**Localization**](Documentation~/localization.md) | Texts by key, plural rules per language, and an editor window that finds what is missing. |
 | [**Audio**](Documentation~/audio.md) | Sound cues tuned in assets, a fixed number of voices, crossfading music. |
@@ -63,6 +67,7 @@ Click a module for its page: what it is for, examples and the details.
 
 | Module | What you get |
 |---|---|
+| [**Notifications**](Documentation~/notifications.md) | Local notifications with quiet hours and a daily limit, for iOS and Android. |
 | [**Analytics**](Documentation~/analytics.md) | Log events once, choose the backend in one line. Firebase adapter included. |
 | [**RemoteConfig**](Documentation~/remote-config.md) | Change values from a console, with limits and fallbacks. Firebase adapter included. |
 
@@ -85,7 +90,7 @@ Click a module for its page: what it is for, examples and the details.
 - **Take only what you need.** Each module is its own assembly, and modules do not depend on each other.
 - **No forced libraries.** VContainer, UniTask and LitMotion are optional. Without one, its modules are left out instead of
   breaking your build.
-- **Tested.** Over 300 tests, and the rules run against fakes instead of real audio, servers or clocks.
+- **Tested.** Nearly 500 tests, and the rules run against fakes instead of real audio, servers or clocks.
 - **Hard to break.** A handler that throws, a missing translation or an offline console is logged, and the game goes on.
 
 ## Install
@@ -93,7 +98,7 @@ Click a module for its page: what it is for, examples and the details.
 Add these lines inside `"dependencies"` in your project's `Packages/manifest.json`:
 
 ```json
-"com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git#v0.3.0",
+"com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git#v0.4.0",
 "jp.hadashikick.vcontainer": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.19.0",
 "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
 "com.annulusgames.lit-motion": "https://github.com/annulusgames/LitMotion.git?path=src/LitMotion/Assets/LitMotion#v2.0.2",
@@ -106,9 +111,10 @@ Only the first line is needed. The others are for these parts, and what you leav
 | [LitMotion](https://github.com/annulusgames/LitMotion) | Popup, Buttons and the demo |
 | [UniTask](https://github.com/Cysharp/UniTask) | Herald |
 | [VContainer](https://github.com/hadashiA/VContainer) | The ready-made dependency injection setup |
+| `com.unity.mobile.notifications` 2.4+, from the Package Manager | Notifications on real phones |
 
 Just want PocketKit? In Unity, open **Window → Package Manager → + → Install package from git URL** and paste
-`https://github.com/akncn57/PocketKit.git#v0.3.0`. More in [Getting started](Documentation~/getting-started.md).
+`https://github.com/akncn57/PocketKit.git#v0.4.0`. More in [Getting started](Documentation~/getting-started.md).
 
 **Try the demo:** in the Package Manager, select PocketKit, open **Samples** and import **Demo**. It needs LitMotion.
 
@@ -151,7 +157,7 @@ int hearts = _config.GetInt("hearts", fallback: 3, min: 1, max: 10);
 
 ## Status
 
-Version 0.3, in active development. Ideas and bug reports are welcome in
+Version 0.4, in active development. Ideas and bug reports are welcome in
 [Issues](https://github.com/akncn57/PocketKit/issues).
 
 ## License

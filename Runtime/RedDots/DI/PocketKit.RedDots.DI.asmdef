@@ -1,0 +1,25 @@
+{
+    "name": "PocketKit.RedDots.DI",
+    "rootNamespace": "PocketKit.RedDots.DI",
+    "references": [
+        "PocketKit.RedDots",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_VCONTAINER"
+    ],
+    "versionDefines": [
+        {
+            "name": "jp.hadashikick.vcontainer",
+            "expression": "",
+            "define": "POCKETKIT_VCONTAINER"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,14 @@
+{
+    "name": "PocketKit.Notifications",
+    "rootNamespace": "PocketKit.Notifications",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -28,6 +28,15 @@
         "PocketKit.RemoteConfig",
         "PocketKit.Save",
         "PocketKit.Save.DI",
+        "PocketKit.TrustedTime",
+        "PocketKit.TrustedTime.Unity",
+        "PocketKit.TrustedTime.DI",
+        "PocketKit.SafeArea",
+        "PocketKit.Notifications",
+        "PocketKit.Notifications.DI",
+        "PocketKit.Notifications.Editor",
+        "PocketKit.RedDots",
+        "PocketKit.RedDots.DI",
         "Unity.TextMeshPro"
     ],
     "includePlatforms": [

@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.0] - 2026-12-28
+
+New
+
+- TrustedTime module: the time from a server, so timers cannot be skipped with the phone's clock. Works offline and says so, notices
+  a clock that was set back, and has one turn of the day for daily things.
+- SafeArea module: one component keeps a canvas clear of the notch, without `Update`.
+- Notifications module: local notifications for iOS and Android with quiet hours, a daily limit, and the tap that opened the game. Needs
+  Unity's Mobile Notifications package for real phones.
+- RedDots module: dots on buttons from a tree of paths, with counts.
+
+Changed
+
+- The package now lists Unity's built-in web request module as a dependency; TrustedTime uses it.
+
 ## [0.3.0] - 2026-12-28
 
 New

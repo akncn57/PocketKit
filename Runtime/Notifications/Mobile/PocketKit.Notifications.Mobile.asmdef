@@ -1,0 +1,26 @@
+{
+    "name": "PocketKit.Notifications.Mobile",
+    "rootNamespace": "PocketKit.Notifications.Mobile",
+    "references": [
+        "PocketKit.Notifications",
+        "Unity.Notifications.Android",
+        "Unity.Notifications.iOS"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "POCKETKIT_MOBILE_NOTIFICATIONS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.mobile.notifications",
+            "expression": "2.4.0",
+            "define": "POCKETKIT_MOBILE_NOTIFICATIONS"
+        }
+    ],
+    "noEngineReferences": false
+}
