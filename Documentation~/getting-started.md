@@ -10,13 +10,16 @@ libraries go into your project's `Packages/manifest.json` next to it:
 ```json
 {
   "dependencies": {
-    "com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git",
+    "com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git#v0.3.0",
     "jp.hadashikick.vcontainer": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.19.0",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
     "com.annulusgames.lit-motion": "https://github.com/annulusgames/LitMotion.git?path=src/LitMotion/Assets/LitMotion#v2.0.2"
   }
 }
 ```
+
+The part after `#` is the version. To update PocketKit, change it to a newer one from the
+[changelog](../CHANGELOG.md).
 
 **Every library is optional.** A module whose library is missing is left out of the build instead of breaking it:
 

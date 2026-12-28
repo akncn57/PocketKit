@@ -90,21 +90,25 @@ Click a module for its page: what it is for, examples and the details.
 
 ## Install
 
-In Unity, open **Window → Package Manager → + → Install package from git URL** and paste:
+Add these lines inside `"dependencies"` in your project's `Packages/manifest.json`:
 
+```json
+"com.akncn57.pocketkit": "https://github.com/akncn57/PocketKit.git#v0.3.0",
+"jp.hadashikick.vcontainer": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.19.0",
+"com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
+"com.annulusgames.lit-motion": "https://github.com/annulusgames/LitMotion.git?path=src/LitMotion/Assets/LitMotion#v2.0.2",
 ```
-https://github.com/akncn57/PocketKit.git
-```
 
-Some modules need one more package:
+Only the first line is needed. The others are for these parts, and what you leave out is skipped without errors:
 
-| To use | Add |
+| Library | Needed for |
 |---|---|
-| Popup, Buttons | [LitMotion](https://github.com/annulusgames/LitMotion) |
-| Herald | [UniTask](https://github.com/Cysharp/UniTask) |
-| The ready-made dependency injection setup | [VContainer](https://github.com/hadashiA/VContainer) |
+| [LitMotion](https://github.com/annulusgames/LitMotion) | Popup, Buttons and the demo |
+| [UniTask](https://github.com/Cysharp/UniTask) | Herald |
+| [VContainer](https://github.com/hadashiA/VContainer) | The ready-made dependency injection setup |
 
-The exact lines to copy are in [Getting started](Documentation~/getting-started.md).
+Just want PocketKit? In Unity, open **Window → Package Manager → + → Install package from git URL** and paste
+`https://github.com/akncn57/PocketKit.git#v0.3.0`. More in [Getting started](Documentation~/getting-started.md).
 
 **Try the demo:** in the Package Manager, select PocketKit, open **Samples** and import **Demo**. It needs LitMotion.
 
