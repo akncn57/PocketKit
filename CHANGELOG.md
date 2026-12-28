@@ -1,14 +1,24 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.0] - 2026-12-28
+
+New
+
+- Save module: saves are replaced only when the new one is complete, keep a backup and can be upgraded from old versions.
+  By @wazzapsenk.
+- Buttons module: makes buttons in code with a text, a look, a press animation and a cooldown against double taps.
+  By @wazzapsenk.
+- Every module page now explains its module step by step, with an animation and the common mistakes.
+
+Fixed
 
 - `PopupSystem`: a listener of `Opened` or `Closed` that throws is logged and no longer leaves the blocker on the screen.
 - `PopupSystem`: an open popup the game destroys itself takes its blocker with it and uncovers the popup under it.
 - A popup covered while its open animation runs stays hidden.
 - Plural rules for Arabic, Hebrew, Hindi, Icelandic, Latvian, Lithuanian, Romanian and Slovenian, and for Danish
   fractions. The Localization window now asks for all forms of these languages, and its preview shows each of them.
-- Save module: saves are replaced only when the new one is complete, keep a backup and can be upgraded from old versions.
-- Buttons module: makes buttons in code with a text, a look, a press animation and a cooldown against double taps.
+
+The fixes are by @metinkrhsn.
 
 ## [0.2.0] - 2026-12-27
 

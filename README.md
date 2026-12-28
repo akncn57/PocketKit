@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#install"><img src="https://img.shields.io/badge/Unity-6000.0%2B-17233F?logo=unity" alt="Unity 6000.0 or newer"></a>
   <img src="https://img.shields.io/badge/platform-iOS%20%7C%20Android-4FC3A1" alt="iOS and Android">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-6C8CFF" alt="Version 0.2.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-6C8CFF" alt="Version 0.3.0"></a>
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-FFC24B" alt="MIT license"></a>
 </p>
 
@@ -147,7 +147,7 @@ int hearts = _config.GetInt("hearts", fallback: 3, min: 1, max: 10);
 
 ## Status
 
-Version 0.2, in active development. Ideas and bug reports are welcome in
+Version 0.3, in active development. Ideas and bug reports are welcome in
 [Issues](https://github.com/akncn57/PocketKit/issues).
 
 ## License
